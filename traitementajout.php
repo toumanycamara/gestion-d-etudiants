@@ -90,3 +90,37 @@ if (isset($_POST["ajout"])) {
     }
 }
 ?>
+
+
+<?php
+
+$errors = [];
+
+if (isset($_POST["ajout"])) {
+
+    $libelle = trim($_POST["libelle"] ?? "");
+
+    // Validation
+    if ($libelle === "") $errors["libelle"] = "libellé obligatoire";
+
+    // Pas de doublons
+    foreach ($_SESSION["niveaux"] as $niveau) {
+      
+        if (strcasecmp($niveau["libelle"], $libelle) === 0) {
+            $errors["libelle"] = "cet niveau existe déjà";
+        }
+    }
+
+    // Enregistrement
+    if (empty($errors)) {
+        $ids = array_column($_SESSION["niveaux"], "id");
+
+        $_SESSION["niveaux"][] = [
+            "libelle" => $libelle
+        ];
+
+        header("Location: listeNiveau.php");
+        exit;
+    }
+}
+?>

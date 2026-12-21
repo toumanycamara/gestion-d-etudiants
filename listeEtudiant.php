@@ -18,7 +18,7 @@
 
             <!-- FORMULAIRE D'AJOUT -->
             <div class="bg-white rounded-2xl shadow-sm border border-ink-900/5 p-6 mb-8">
-                <h2 class="font-display text-lg font-semibold text-ink-900 mb-4">Ajouter une filiere</h2>
+                <h2 class="font-display text-lg font-semibold text-ink-900 mb-4">Ajouter un Etudiant</h2>
                
                     <a href="ajoutEtudiant.php">
                           <button type="submit" name="ajout"

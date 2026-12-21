@@ -87,12 +87,12 @@
         <a href="listeFiliere.php" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-paper/70 hover:bg-paper/5 hover:text-paper transition">
           <span class="text-base">🏷️</span> Filieres
         </a>
-        <a href="listeauteur.php" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-paper/70 hover:bg-paper/5 hover:text-paper transition">
-          <span class="text-base">✍️</span> Auteurs
+        <a href="listeNiveau.php" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-paper/70 hover:bg-paper/5 hover:text-paper transition">
+          <span class="text-base">✍️</span> Niveaux
         </a>
       </nav>
 
       <div class="px-6 py-4 border-t border-paper/10 text-xs text-paper/40">
-        &copy; 2026 Ges-Livres
+        &copy; 2026 Ges-Etudiants
       </div>
     </aside>
