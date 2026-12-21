@@ -26,7 +26,16 @@
 
 
     
-    
+    function getClasseById($id) {
+    foreach ($_SESSION['classes'] as $classe) {
+        if ($classe['id'] == $id) {
+            return $classe['libelle'];
+        }
+    }
+    return "classe inconnue";
+}
     
     
     ?>
+
+
