@@ -124,3 +124,48 @@ if (isset($_POST["ajout"])) {
     }
 }
 ?>
+
+
+<?php
+
+$errors = [];
+
+if (isset($_POST["ajout"])) {
+
+    $libelle = trim($_POST["libelle"] ?? "");
+    $filiere = trim($_POST["filiere"] ?? "");
+    $niveau = trim($_POST["niveau"] ?? "");
+    // Validation
+    if ($libelle === "") $errors["libelle"] = "libelle obligatoire";
+
+    // Pas de doublons
+    foreach ($_SESSION["classes"] as $classe) {
+        if (strcasecmp($classe["libelle"], $libelle) === 0) {
+            $errors["libelle"] = "ce libelle existe déjà";
+        }
+        if (strcasecmp($classe["filiere_id"], $filiere) === 0) {
+            $errors["filiere_id"] = "cette filière existe déjà";
+        }
+
+        if (strcasecmp($classe["niveau_id"], $niveau) === 0) {
+            $errors["niveau_id"] = "cette niveau existe déjà";
+        }
+    }
+
+    // Enregistrement
+    if (empty($errors)) {
+        $ids = array_column($_SESSION["filieres"], "id");
+
+        $_SESSION["classes"][] = [
+            "id"      => $ids ? max($ids) + 1 : 1,
+            "libelle"    => $libelle,
+            "filiere_id" => $filiere,
+            "niveau_id" => $niveau,
+
+        ];
+
+        header("Location: listeClasse.php");
+        exit;
+    }
+}
+?>
