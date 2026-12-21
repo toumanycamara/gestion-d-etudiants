@@ -81,7 +81,7 @@
             </svg>
           </span> Tableau de bord
         </a>
-        <a href="listelivre.php" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-paper/70 hover:bg-paper/5 hover:text-paper transition">
+        <a href="listeEtudiant.php" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-paper/70 hover:bg-paper/5 hover:text-paper transition">
           <span class="text-base">📖</span> Etudiants
         </a>
         <a href="listecategorie.php" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-paper/70 hover:bg-paper/5 hover:text-paper transition">

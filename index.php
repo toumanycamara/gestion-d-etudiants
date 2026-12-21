@@ -1,5 +1,8 @@
-<?php require_once("sidebar.php") ?>
-<?php require_once("data.php");
+<?php
+require_once 'data.php';
+require_once 'traitementajout.php';
+require_once 'sidebar.php';
+
 $nbr = 0;
 
 ?>
