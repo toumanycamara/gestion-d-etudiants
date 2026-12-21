@@ -87,6 +87,63 @@ $nbr = 0;
                 </div>
             </section>
 
+
+
+            <!-- Tableau de classe -->
+            <section class="mb-14">
+                <div class="flex items-baseline justify-arround mb-5">
+                    <h2 class="font-display text-2xl font-semibold text-ink-900">Classes</h2>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm border border-ink-900/5 overflow-hidden">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="bg-ink-900/[0.03] text-left text-ink-700/60 uppercase text-xs tracking-wider">
+                                <th class="px-6 py-3 font-medium">Libelle</th>
+                                <th class="px-6 py-3 font-medium">filiere</th>
+                                <th class="px-6 py-3 font-medium">niveau</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-ink-900/5">
+                              <?php foreach ($_SESSION["classes"] as $classe): ?>
+                               
+        <tr class="hover:bg-ink-900/[0.02] transition">
+            <td class="px-6 py-3 text-ink-700/50"><?= $classe['libelle'] ?></td>
+            <td class="px-6 py-3 text-ink-700/80"><?= htmlspecialchars(getfiliereById($classe['filiere_id'])) ?></td>
+            <td class="px-6 py-3 text-ink-700/80"><?= htmlspecialchars(getniveauById($classe['niveau_id'])) ?></td>
+        </tr>
+        <?php endforeach ?>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+ <!-- Tableau de filieres -->
+            <section class="mb-14">
+                <div class="flex items-baseline justify-arround mb-5">
+                    <h2 class="font-display text-2xl font-semibold text-ink-900">filieres</h2>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm border border-ink-900/5 overflow-hidden">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="bg-ink-900/[0.03] text-left text-ink-700/60 uppercase text-xs tracking-wider">
+                                <th class="px-6 py-3 font-medium">Code</th>
+                                <th class="px-6 py-3 font-medium">Libelle</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-ink-900/5">
+                              <?php foreach ($_SESSION["filieres"] as $filiere): ?>
+                               
+        <tr class="hover:bg-ink-900/[0.02] transition">
+            <td class="px-6 py-3 text-ink-700/50"><?= $filiere['code'] ?></td>
+            <td class="px-6 py-3 text-ink-700/50"><?= $filiere['libelle'] ?></td>
+        </tr>
+        <?php endforeach ?>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+
         </main>
     </div>
 </div>

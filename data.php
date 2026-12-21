@@ -34,7 +34,24 @@
     }
     return "classe inconnue";
 }
-    
+
+function getfiliereById($id) {
+    foreach ($_SESSION['filieres'] as $filiere) {
+        if ($filiere['id'] == $id) {
+            return $filiere['libelle'];
+        }
+    }
+    return "filiere inconnue";
+}
+
+function getniveauById($id) {
+    foreach ($_SESSION['niveaux'] as $niveau) {
+        if ($niveau['id'] == $id) {
+            return $niveau['libelle'];
+        }
+    }
+    return "niveau inconnue";
+}
     
     ?>
 
