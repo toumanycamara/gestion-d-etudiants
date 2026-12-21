@@ -1,0 +1,63 @@
+<?php require_once("sidebar.php") ?>
+<?php require_once("data.php");
+$nbr = 0;
+
+?>
+
+
+    <!-- CONTENU -->
+    <div class="ml-64 flex-1">
+        <main class="max-w-7xl mx-auto px-8 py-10">
+
+            <!-- HEADER -->
+            <div class="mb-10">
+                <p class="uppercase tracking-[0.2em] text-xs text-brass-700 font-semibold mb-1">Tableau de bord</p>
+                <h1 class="font-display text-4xl font-semibold text-ink-900">Vue d'ensemble de l'etablissement</h1>
+                <p class="text-ink-700/70 mt-2">L'essentiel du suivi des élèves, des classes et des enseignements, en un coup d'œil.</p>
+            </div>
+
+            <!-- STATS -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12">
+                <div class="relative overflow-hidden bg-white rounded-2xl shadow-sm border border-ink-900/5 p-6 pl-8 spine from-plum to-plum/60">
+                    <p class="text-sm text-ink-700/60 font-medium mb-1">Etudiants</p>
+                    <p class="font-display text-4xl font-semibold text-ink-900">
+                         <?= count($_SESSION['etudiants']) ?>
+                    </p>
+                    <p class="text-xs text-ink-700/50 mt-2">etudiants enregistrés</p>
+                </div>
+                <div class="relative overflow-hidden bg-white rounded-2xl shadow-sm border border-ink-900/5 p-6 pl-8 spine from-forest to-forest/60">
+                    <p class="text-sm text-ink-700/60 font-medium mb-1">Classes</p>
+                    <p class="font-display text-4xl font-semibold text-ink-900">
+                        
+                
+                    <?= count($_SESSION['classes']) ?>
+                    
+                
+
+                    </p>
+                    <p class="text-xs text-ink-700/50 mt-2">de classes disponibles</p>
+                </div>
+                <div class="relative overflow-hidden bg-white rounded-2xl shadow-sm border border-ink-900/5 p-6 pl-8 spine from-brass-600 to-brass-600/60">
+                    <p class="text-sm text-ink-700/60 font-medium mb-1">filieres</p>
+                    <p class="font-display text-4xl font-semibold text-ink-900">
+                         <?= count ($_SESSION['filieres']) ?>
+                    </p>
+                    <p class="text-xs text-ink-700/50 mt-2">filieres crees</p>
+                </div>
+            
+
+            <div class="relative overflow-hidden bg-white rounded-2xl shadow-sm border border-ink-900/5 p-6 pl-8 spine from-brass-600 to-brass-600/60">
+                    <p class="text-sm text-ink-700/60 font-medium mb-1">Niveaux</p>
+                    <p class="font-display text-4xl font-semibold text-ink-900">
+                         <?=  count ($_SESSION['niveaux']) ?>
+                    </p>
+                    <p class="text-xs text-ink-700/50 mt-2">niveaux disponibles</p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+</body>
+</html>
