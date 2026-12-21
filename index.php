@@ -143,6 +143,30 @@ $nbr = 0;
                 </div>
             </section>
 
+ <!-- Tableau des niveaux -->
+            <section class="mb-14">
+                <div class="flex items-baseline justify-arround mb-5">
+                    <h2 class="font-display text-2xl font-semibold text-ink-900">Niveaux</h2>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm border border-ink-900/5 overflow-hidden">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="bg-ink-900/[0.03] text-left text-ink-700/60 uppercase text-xs tracking-wider">
+                                <th class="px-6 py-3 font-medium">Libelle</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-ink-900/5">
+                              <?php foreach ($_SESSION["niveaux"] as $niveau): ?>
+                               
+        <tr class="hover:bg-ink-900/[0.02] transition">
+            <td class="px-6 py-3 text-ink-700/50"><?= $niveau['libelle'] ?></td>
+        </tr>
+        <?php endforeach ?>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
 
         </main>
     </div>
