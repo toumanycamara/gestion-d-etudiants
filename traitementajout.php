@@ -48,3 +48,45 @@ if (isset($_POST["ajout"])) {
         exit;
     }
 }
+?>
+
+
+
+<?php
+
+$errors = [];
+
+if (isset($_POST["ajout"])) {
+
+    $code = strtoupper(trim($_POST["code"] ?? ""));
+    $libelle = trim($_POST["libelle"] ?? "");
+
+    // Validation
+    if ($code === "") $errors["code"] = "code obligatoire";
+    if ($libelle === "") $errors["libelle"] = "libellé obligatoire";
+
+    // Pas de doublons
+    foreach ($_SESSION["filieres"] as $filiere) {
+        if (strcasecmp($filiere["code"], $code) === 0) {
+            $errors["code"] = "ce code existe déjà";
+        }
+        if (strcasecmp($filiere["libelle"], $libelle) === 0) {
+            $errors["libelle"] = "cette filière existe déjà";
+        }
+    }
+
+    // Enregistrement
+    if (empty($errors)) {
+        $ids = array_column($_SESSION["filieres"], "id");
+
+        $_SESSION["filieres"][] = [
+            "id"      => $ids ? max($ids) + 1 : 1,
+            "code"    => $code,
+            "libelle" => $libelle
+        ];
+
+        header("Location: listeFiliere.php");
+        exit;
+    }
+}
+?>

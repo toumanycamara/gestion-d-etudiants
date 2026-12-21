@@ -13,12 +13,12 @@
                     <h1 class="font-display text-4xl font-semibold text-ink-900">Etudiants</h1>
                     <p class="text-ink-700/70 mt-2">Liste complète des Etudiants  enregistrés.</p>
                 </div>
-                <span class="text-sm text-ink-700/50 bg-white border border-ink-900/5 rounded-full px-4 py-2 shadow-sm">5 livres au total</span>
+                <span class="text-sm text-ink-700/50 bg-white border border-ink-900/5 rounded-full px-4 py-2 shadow-sm"><?= count($_SESSION['etudiants'])." etudiants" ?></span>
             </div>
 
             <!-- FORMULAIRE D'AJOUT -->
             <div class="bg-white rounded-2xl shadow-sm border border-ink-900/5 p-6 mb-8">
-                <h2 class="font-display text-lg font-semibold text-ink-900 mb-4">Ajouter un Etudiant</h2>
+                <h2 class="font-display text-lg font-semibold text-ink-900 mb-4">Ajouter une filiere</h2>
                
                     <a href="ajoutEtudiant.php">
                           <button type="submit" name="ajout"

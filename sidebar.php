@@ -84,8 +84,8 @@
         <a href="listeEtudiant.php" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-paper/70 hover:bg-paper/5 hover:text-paper transition">
           <span class="text-base">📖</span> Etudiants
         </a>
-        <a href="listecategorie.php" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-paper/70 hover:bg-paper/5 hover:text-paper transition">
-          <span class="text-base">🏷️</span> Catégories
+        <a href="listeFiliere.php" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-paper/70 hover:bg-paper/5 hover:text-paper transition">
+          <span class="text-base">🏷️</span> Filieres
         </a>
         <a href="listeauteur.php" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-paper/70 hover:bg-paper/5 hover:text-paper transition">
           <span class="text-base">✍️</span> Auteurs
